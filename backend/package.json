@@ -1,0 +1,36 @@
+{
+  "name": "telemetry-dashboard-backend",
+  "version": "1.0.0",
+  "description": "Backend services for Telemetry Dashboard",
+  "main": "index.js",
+  "scripts": {
+    "postinstall": "npm run install-shared",
+    "install-shared": "npm install",
+    "install-all": "concurrently \"npm install --prefix api-gateway\" \"npm install --prefix auth-service\" \"npm install --prefix user-service\" \"npm install --prefix mqtt-ingest-service\" \"npm install --prefix socket-service\"",
+    "start": "concurrently \"npm start --prefix api-gateway\" \"npm start --prefix auth-service\" \"npm start --prefix user-service\" \"npm start --prefix mqtt-ingest-service\" \"npm start --prefix socket-service\"",
+    "dev": "concurrently \"npm run dev --prefix api-gateway\" \"npm run dev --prefix auth-service\" \"npm run dev --prefix user-service\" \"npm run dev --prefix mqtt-ingest-service\" \"npm run dev --prefix socket-service\"",
+    "init-db": "node init-db.js",
+    "create-admin": "node create-admin.js",
+    "test:env": "node test-env-config.js",
+    "test:db": "node test-db-connection.js",
+    "test:gateway": "node test-api-gateway.js",
+    "test:user": "node test-user-service.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "http-proxy-middleware": "^2.0.6",
+    "jsonwebtoken": "^9.0.2",
+    "mqtt": "^4.3.7",
+    "pg": "^8.11.3",
+    "sequelize": "^6.32.1",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "nodemon": "^3.0.1"
+  }
+}
